@@ -1,0 +1,38 @@
+{
+  "command": "python3 code/e14_cross_dataset_bias.py",
+  "cwd": "/home/user/research/wx-pi-e-crossdataset",
+  "versions": {
+    "python": "3.12.3",
+    "pandas": "3.0.3",
+    "numpy": "2.5.1",
+    "matplotlib": "3.11.0"
+  },
+  "data": {
+    "berkeley": "data/GlobalLandTemperaturesByMajorCity.csv (Kaggle berkeleyearth/climate-change-earth-surface-temperature-data, CC-BY-NC-SA-4.0)",
+    "daily": "data/city_temperature.csv (Kaggle sudalairajkumar/daily-temperature-of-major-cities)"
+  },
+  "clean_rules": [
+    "daily: drop Year==200 (corrupt)",
+    "daily: drop Day==0 (corrupt)",
+    "daily: drop AvgTemperature==-99 (missing sentinel)",
+    "daily: restrict Year 1995..2020",
+    "daily: \u00b0F -> \u00b0C via (F-32)*5/9",
+    "daily: aggregate to monthly mean per (city,country,year,month)",
+    "berkeley: already monthly \u00b0C; rename AverageTemperature->t_be",
+    "overlap window 1995-01..2013-09 (Berkeley major-city end)",
+    "per-city: require >=24 matched months to enter regression",
+    "match cities by normalized city+country, plus 13-entry alias table (see CITY_ALIAS)"
+  ],
+  "seeds": {
+    "exploration_split": 20260711,
+    "bootstrap": 11
+  },
+  "deterministic_note": "aggregation deterministic; only randomness is the city split + bootstrap, both seeded",
+  "outputs": [
+    "artifacts/e14_results.json",
+    "artifacts/e14_per_city.csv",
+    "artifacts/e14_delta_vs_latitude.png",
+    "artifacts/e14_all_cities.png",
+    "artifacts/e14_rank_comparison.csv"
+  ]
+}

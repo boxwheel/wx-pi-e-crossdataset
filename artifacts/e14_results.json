@@ -1,0 +1,77 @@
+{
+  "campaign": "cp_60fb4891",
+  "lane": "E-CrossDataset",
+  "candidate": "E14",
+  "claim": "per-city mean \u0394 (daily_C - Berkeley_C) varies with latitude; not a constant offset",
+  "overlap_window": "1995-01..2013-09",
+  "berkeley_major_cities": 100,
+  "daily_raw_rows": 2906327,
+  "daily_drops": {
+    "year_200": 89,
+    "day_0": 8,
+    "sentinel_minus_99": 79672
+  },
+  "daily_clean_rows": 2826655,
+  "matched_cities": 50,
+  "berkeley_cities_deduped_shared_daily": 1,
+  "match_yield_pct": 50.0,
+  "matched_monthly_pairs": 10923,
+  "min_matched_months_filter": 24,
+  "cities_in_regression": 50,
+  "overall_mean_delta_C": 0.3665,
+  "overall_within_month_sd": 2.0857,
+  "between_city_sd_mean_delta": 1.8815,
+  "all_cities_latitude_fit": {
+    "slope": 0.033342,
+    "r2": 0.0679,
+    "p": 0.06768263926753047
+  },
+  "split_seed": 20260711,
+  "bootstrap_seed": 11,
+  "B": 2000,
+  "confirmatory_feature": "abs_lat",
+  "n_heldout_cities": 25,
+  "ols_slope_heldout": 0.048345,
+  "ols_intercept_heldout": -0.9443,
+  "bootstrap_ci95": [
+    -0.006812,
+    0.128167
+  ],
+  "ci_excludes_zero": false,
+  "verdict": "RED",
+  "sensitivity_heldout": {
+    "slope_signed_lat": 0.01309,
+    "slope_cos2_lat": -3.246005,
+    "slope_1_over_n_weighted_abs_lat": 0.047908
+  },
+  "explore_half_slopes": {
+    "abs_lat": 0.018201,
+    "signed_lat": 0.015531,
+    "cos2_lat": -1.814443
+  },
+  "rank_comparison": {
+    "spearman_rho": 0.9578,
+    "spearman_p": 1.1952622390957127e-27,
+    "top3_warmest_Berkeley": [
+      "Madras",
+      "Bangkok",
+      "Rangoon"
+    ],
+    "top3_warmest_daily": [
+      "Bangkok",
+      "Jakarta",
+      "Madras"
+    ],
+    "top3_coldest_Berkeley": [
+      "Moscow",
+      "Montreal",
+      "Toronto"
+    ],
+    "top3_coldest_daily": [
+      "Moscow",
+      "Montreal",
+      "Shenyang"
+    ]
+  },
+  "latitude_effect_spread_degC_eq_to_60": 2.9007
+}
