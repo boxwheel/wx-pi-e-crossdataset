@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+.env
+.mcp.json
+CLAUDE.md
+FLYWHEEL_PRIMER.md
+.provisioned
+*.zip
+data/
+*.csv
+!code/*.csv
